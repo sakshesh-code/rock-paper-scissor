@@ -10,10 +10,21 @@ function getComputerChoice(){
     }else if(randomNum === 2){
         return "paper";
     }else{
-        return "scissor"
+        return "scissors"
     };
 }
 
 //Testing getComputerChoice function
 
 console.log(getComputerChoice());
+
+// Function for human choice
+
+function getHumanChoice(){
+    const choice = prompt("Rock, Paper or Scissors?").toLowerCase();  
+    return choice;
+}
+
+//Testing getHumanChoice()
+
+console.log(getHumanChoice());
