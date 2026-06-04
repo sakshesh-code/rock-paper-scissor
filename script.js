@@ -14,17 +14,52 @@ function getComputerChoice(){
     };
 }
 
-//Testing getComputerChoice function
-
-console.log(getComputerChoice());
-
 // Function for human choice
 
 function getHumanChoice(){
-    const choice = prompt("Rock, Paper or Scissors?").toLowerCase();  
+    const choice = prompt("Rock, Paper or Scissors?");  
     return choice;
 }
 
-//Testing getHumanChoice()
+//Declare variables for score
 
-console.log(getHumanChoice());
+let humanScore = 0;
+let computerScore = 0;
+
+//Logic to play single round
+
+function playRound(humanChoice, computerChoice){
+    if(humanChoice.toLowerCase() === "rock" && computerChoice.toLowerCase() === "paper"){
+        console.log("You Lose, Paper beats Rock");
+        computerScore++;
+
+    }else if(humanChoice.toLowerCase() === "paper" && computerChoice.toLowerCase() === "scissors"){
+        console.log("You Lose, Scissors beats Paper");
+        computerScore++;
+
+    }else if(humanChoice.toLowerCase() === "scissors" && computerChoice.toLowerCase() === "rock"){
+        console.log("You Lose, Rock beats Scissors");
+        computerScore++;
+
+    }else if(humanChoice.toLowerCase() === "rock" && computerChoice.toLowerCase() === "scissors"){
+        console.log("You Win, Rock beats Scissors");
+        humanScore++;
+
+    }else if(humanChoice.toLowerCase() === "paper" && computerChoice.toLowerCase() === "rock"){
+        console.log("You Win, Paper beats Rock");
+        humanScore++;
+
+    }else if(humanChoice.toLowerCase() === "scissors" && computerChoice.toLowerCase() === "paper"){
+        console.log("You Win, Scissors beats Paper");
+        humanScore++;
+
+    }else{
+        console.log("It's a Draw, No one wins");
+
+    }
+};
+
+const humanSelection = getHumanChoice();
+const computerSelection = getComputerChoice();
+
+playRound(humanSelection, computerSelection);
