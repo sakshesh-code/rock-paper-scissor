@@ -12,7 +12,7 @@ function getComputerChoice(){
     }else{
         return "scissors"
     };
-}
+};
 
 // Function for human choice
 
@@ -59,7 +59,23 @@ function playRound(humanChoice, computerChoice){
     }
 };
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
+//Logic for the whole 5 round game
 
-playRound(humanSelection, computerSelection);
+function playGame(){
+    for(let i = 0; i < 5; i++){
+        const humanSelection = getHumanChoice();
+        const computerSelection = getComputerChoice();
+
+        playRound(humanSelection, computerSelection);
+
+        console.log(`Computer Score: ${computerScore}`);
+        console.log(`Human Score: ${humanScore}`);
+    }
+    return humanScore > computerScore ? 
+        console.log("Winner: Human") : humanScore < computerScore ? 
+        console.log("Winner: Computer") : console.log("Draw: No-one Wins");
+};
+
+//Testing Game
+
+playGame();
