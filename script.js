@@ -45,7 +45,7 @@ function playRound(humanChoice, computerChoice){
         humanScore++;
 
     }else if(humanChoice.toLowerCase() === "scissors" && computerChoice.toLowerCase() === "paper"){
-        p.textContent = "You Win, Scissors beats Rock";
+        p.textContent = "You Win, Scissors beats Paper";
         humanScore++;
 
     }else{
