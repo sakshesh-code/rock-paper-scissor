@@ -29,53 +29,63 @@ let computerScore = 0;
 //Logic to play single round
 
 function playRound(humanChoice, computerChoice){
+    const p = document.createElement("p");
+
     if(humanChoice.toLowerCase() === "rock" && computerChoice.toLowerCase() === "paper"){
-        console.log("You Lose, Paper beats Rock");
+        p.textContent = "You Lose, Paper beats Rock";
         computerScore++;
 
     }else if(humanChoice.toLowerCase() === "paper" && computerChoice.toLowerCase() === "scissors"){
-        console.log("You Lose, Scissors beats Paper");
+        p.textContent = "You Lose, Scissors beats Paper";
         computerScore++;
 
     }else if(humanChoice.toLowerCase() === "scissors" && computerChoice.toLowerCase() === "rock"){
-        console.log("You Lose, Rock beats Scissors");
+        p.textContent = "You Lose, Rock beats Scissors";
         computerScore++;
 
     }else if(humanChoice.toLowerCase() === "rock" && computerChoice.toLowerCase() === "scissors"){
-        console.log("You Win, Rock beats Scissors");
+        p.textContent = "You Win, Rock beats Scissors";
         humanScore++;
 
     }else if(humanChoice.toLowerCase() === "paper" && computerChoice.toLowerCase() === "rock"){
-        console.log("You Win, Paper beats Rock");
+        p.textContent = "You Win, Paper beats Rock";
         humanScore++;
 
     }else if(humanChoice.toLowerCase() === "scissors" && computerChoice.toLowerCase() === "paper"){
-        console.log("You Win, Scissors beats Paper");
+        p.textContent = "You Win, Scissors beats Rock";
         humanScore++;
 
     }else{
-        console.log("It's a Draw, No one wins");
-
+        p.textContent = "It's a Draw, No one Wins";
     }
+
+    div.appendChild(p);
+    h3.textContent = `Human Score: ${humanScore}  Computer Score: ${computerScore}`;
+
 };
 
-//Logic for the whole 5 round game
+const rockBtn = document.createElement("button");
+const paperBtn = document.createElement("button");
+const scissorsBtn = document.createElement("button");
 
-function playGame(){
-    for(let i = 0; i < 5; i++){
-        const humanSelection = getHumanChoice();
-        const computerSelection = getComputerChoice();
+rockBtn.textContent = "Rock";
+paperBtn.textContent = "Paper";
+scissorsBtn.textContent = "Scissors";
 
-        playRound(humanSelection, computerSelection);
+document.body.append(rockBtn, paperBtn, scissorsBtn);
 
-        console.log(`Computer Score: ${computerScore}`);
-        console.log(`Human Score: ${humanScore}`);
-    }
-    return humanScore > computerScore ? 
-        console.log("Winner: Human") : humanScore < computerScore ? 
-        console.log("Winner: Computer") : console.log("Draw: No-one Wins");
-};
+rockBtn.addEventListener("click", (e)=> playRound(e.target.innerText, getComputerChoice()));
+paperBtn.onclick = (e)=> playRound(e.target.innerText, getComputerChoice());
+scissorsBtn.onclick = e=> playRound(e.target.innerText, getComputerChoice());
 
-//Testing Game
+const div = document.createElement("div");
+document.body.appendChild(div);
 
-playGame();
+const h3 = document.createElement("h3");
+h3.style.textAlign = "center";
+document.body.insertBefore(h3, div);
+
+
+
+
+
